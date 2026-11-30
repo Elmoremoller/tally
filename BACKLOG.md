@@ -12,6 +12,8 @@ Write each item as one line with one clear purpose. An item can be up to about 2
 
 Ideas the daily run spotted but has not built. Nothing here gets built until you move it up to "To do".
 
+- [ ] Upgrade Next.js from 16.4.2 to 16.4.6 (`package.json` and `package-lock.json`). `npm audit` lists seven moderate security advisories for 16.0.0 to 16.4.4, including cache leaks between visitors and a cookie exposure, and 16.4.6 fixes them, so visitors' data stays better protected.
+
 ## Needs Karl
 
 Items the daily run found but may not touch: payments, checkout, prices, paywall logic, environment variables, database schema, quiz questions, the plan generator master prompt.
