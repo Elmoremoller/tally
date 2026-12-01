@@ -4474,7 +4474,7 @@
   }
   /* The third colour: the warm tan of the hero's dots and the line under its key phrase, brought down the
      page (the user's call, 2026-11-12) so it isn't all slate and blue. It colours the How it works band, the
-     tags that say what kind of help something is, and the ticks. Text on it stays ink, since off white on
+     tags that say what kind of help something is, and the ticks. Text on it stays dark slate, since off white on
      tan is too faint to read at tag size. */
   .band-sand {
     --sand: color-mix(in oklab, var(--tan) 20%, var(--off-white));
@@ -4483,12 +4483,13 @@
   .band-sand .flow-visual {
     --panel: color-mix(in oklab, var(--tan) 34%, var(--off-white));
   }
-  /* Each starts at main, so these win over the first colours set further down. */
+  /* Each starts at main, so these win over the first colours set further down. The text is slate in shade,
+     5:1 on the tan, because ink at this small size reads only 4.3:1 there. */
   main .jobs-chip,
   main .week-after em,
   main .shot-map em {
     background: color-mix(in oklab, var(--tan) 38%, var(--off-white));
-    color: var(--ink);
+    color: var(--slate-base);
   }
   main .jobs-list svg,
   main .week-after svg {
