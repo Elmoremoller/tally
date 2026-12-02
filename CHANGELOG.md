@@ -2,6 +2,8 @@
 
 One line per change, newest first.
 
+- 2026-12-02: The beginner quiz at /begin no longer downloads the whole setup card and recipe library, so it loads about 14 KB (compressed) less script.
+
 - 2026-11-14: Phase 0 of docs/DIRECTION.md. README, OVERVIEW and SETUP describe Tally, the old product's migrations and CSS are gone, AGENTS.md points to the direction, and the paywall shows the approved refund line.
 - 2026-11-14: Added robots.txt, a sitemap and a canonical address for the landing page so search engines find the right pages.
 - 2026-11-13: Removed six unused icons from components/icons.tsx.
