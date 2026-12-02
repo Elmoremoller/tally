@@ -1,8 +1,8 @@
 import type { ReactNode, RefObject } from "react";
 import { Paywall } from "@/components/quiz/Paywall";
 import { askFirstCopy, beginnerParts, beginnerPaywall, firstWinCopy, levelCopy, offerCopy } from "@/lib/beginner/copy";
-import { fewHelp, offerTasks, orderMap, readAsResponsibilities, smootherCount } from "@/lib/beginner/free-result";
-import { LEVELS } from "@/lib/beginner/recipes";
+import { LEVELS } from "@/lib/beginner/level-names";
+import { fewHelp, offerTasks, orderMap, readAsResponsibilities, smootherCount } from "@/lib/beginner/map-order";
 import { IDEAS_MIN, IDEAS_SHOWN, type FirstWin, type MapLine, type OfferItem } from "@/lib/beginner/types";
 import { CopyButton } from "./CopyButton";
 import { SeeIt } from "./SeeIt";

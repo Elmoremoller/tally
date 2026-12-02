@@ -1,4 +1,5 @@
 import { CARD_IDS, type CardId } from "./cards";
+import type { Level } from "./level-names";
 
 // Workflow recipes: checked ways to change how one kind of task gets done (docs/DIRECTION.md, sections 2 and
 // 4, Phase 4). A recipe is the thing she buys; the setup cards in cards.ts are building blocks a recipe can
@@ -13,15 +14,8 @@ import { CARD_IDS, type CardId } from "./cards";
 // Every title, step, note and line of copy here is a DRAFT until Karl approves it. The withPath and offer lines
 // added in Phase 5 were approved by Karl on 2026-11-15. Imports nothing from the server.
 
-/** The five levels a task can get, in the plain words of DIRECTION.md, section 3. */
-export const LEVELS = {
-  1: "Stays yours",
-  2: "Write it with AI",
-  3: "Build once, reuse",
-  4: "Inside your apps",
-  5: "Runs with your OK",
-} as const;
-export type Level = keyof typeof LEVELS;
+// The five level names live in level-names.ts, so the beginner quiz can show them without loading every recipe.
+export { LEVELS, type Level } from "./level-names";
 /** Recipes exist for the levels where the way a task gets done changes. */
 export type RecipeLevel = Extract<Level, 3 | 4 | 5>;
 
