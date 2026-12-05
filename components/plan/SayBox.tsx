@@ -27,7 +27,7 @@ export function SayBox({ words: start, copyLabel = planCopy.copy }: { words: str
         <FitTextarea rows={2} value={words} data-long={start.length > 160 || undefined} onChange={(e) => setWords(e.target.value)} />
       </label>
       <button type="button" className="link-button plan-say-copy" onClick={copy}>
-        {copied ? planCopy.copied : copyLabel}
+        <span aria-live="polite">{copied ? planCopy.copied : copyLabel}</span>
       </button>
     </>
   );
