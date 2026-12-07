@@ -2302,9 +2302,13 @@
    answers stacked under it, a thin progress line in the header. Same off white, slate and smile as
    the landing page, so it reads as the same place. */
 @layer components {
+  /* Clipped sideways so each screen sliding in from the side never makes the page wider than a phone:
+     that would open the quiz zoomed out and let it drag sideways. Clip, unlike hidden, keeps the sticky
+     header and button bar working. The quiz spans the full width, so nothing visible is cut. */
   .quiz {
     --quiz-w: 34rem;
     min-height: 100dvh;
+    overflow-x: clip;
   }
   .quiz-head {
     position: sticky;
