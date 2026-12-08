@@ -2683,7 +2683,7 @@
   }
   .quiz-other input::placeholder {
     color: var(--muted);
-    opacity: 0.75;
+    opacity: 0.94;
   }
   .quiz-error {
     font-size: var(--fs-small);
@@ -2720,8 +2720,9 @@
     text-wrap: pretty;
   }
   .quiz-story::placeholder {
+    /* Light enough to read as an example, dark enough for 4.5:1 on the box. */
     color: var(--muted);
-    opacity: 0.75;
+    opacity: 0.94;
   }
   /* Example answers typed out in turn over an empty box, set exactly where her own words will go, with a
      caret while the box isn't hers yet. Once she's in the box, her own caret takes over. */
@@ -2739,7 +2740,7 @@
     font-size: 1.125rem;
     line-height: 1.5;
     color: var(--muted);
-    opacity: 0.75;
+    opacity: 0.94;
     white-space: pre-wrap;
     pointer-events: none;
   }
