@@ -68,23 +68,30 @@ async function TokenPlan({
     );
   }
 
-  const email = welcome === "1" ? await orderEmail(plan.order_id).catch(() => null) : null;
-  const note = email ? { email, token } : null;
   // Version 2 is the beginner version's plan, and version 3 her paid path (Phase 6). Older plans keep their pages.
   const content = plan.content as PlanContent | BeginnerPlan | PathPlan | PathV4 | null;
-  if (plan.status === "ready" && content?.version === 1) return <PlanPage content={content} welcome={note} />;
-  if (plan.status === "ready" && content?.version === 2) return <BeginnerPlanPage content={content} welcome={note} />;
-  if (
+  const path =
     plan.status === "ready" &&
     ((content?.version === PATH_VERSION && validPath(content)) || (content?.version === PATH_V4 && validPathV4(content)))
-  ) {
-    // Her answers so far, so her progress shows on any device. Without them the path still shows, from the start.
-    const events = await pathEvents(plan.session_id).catch((error) => {
-      console.error("Loading her path answers failed", error);
-      return [];
-    });
-    return <PathPlanPage content={content} token={token} saved={savedFrom(events, plan.id)} welcome={note} />;
-  }
+      ? content
+      : null;
+
+  // Her email (for the welcome note) and her path answers so far are read at the same time, not one after
+  // the other, so the page opens sooner. Her answers let her progress show on any device; without them the
+  // path still shows, from the start.
+  const [email, events] = await Promise.all([
+    welcome === "1" ? orderEmail(plan.order_id).catch(() => null) : null,
+    path
+      ? pathEvents(plan.session_id).catch((error) => {
+          console.error("Loading her path answers failed", error);
+          return [];
+        })
+      : [],
+  ]);
+  const note = email ? { email, token } : null;
+  if (plan.status === "ready" && content?.version === 1) return <PlanPage content={content} welcome={note} />;
+  if (plan.status === "ready" && content?.version === 2) return <BeginnerPlanPage content={content} welcome={note} />;
+  if (path) return <PathPlanPage content={path} token={token} saved={savedFrom(events, plan.id)} welcome={note} />;
 
   // The database starts an attempt only when none is running (or one stopped over 3 minutes ago).
   if (plan.status === "pending") await writePlanAfterResponse(plan.id);
