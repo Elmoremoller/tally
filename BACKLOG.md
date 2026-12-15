@@ -12,6 +12,8 @@ Write each item as one line with one clear purpose. An item can be up to about 2
 
 Ideas the daily run spotted but has not built. Nothing here gets built until you move it up to "To do".
 
+- On the beginner landing pages the closing section and the hero share the same heading, so screen reader users hear two sections with the same name; give the closing section its own name so they can tell the top and bottom of the page apart.
+
 ## Needs Karl
 
 Items the daily run found but may not touch: payments, checkout, prices, paywall logic, environment variables, database schema, quiz questions, the plan generator master prompt.
