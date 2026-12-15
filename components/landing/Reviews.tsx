@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { MotionToggle } from "@/components/MotionToggle";
-import { reviewsTitle, type Testimonial } from "@/lib/testimonials";
+import { reviewsSwipeLabel, reviewsTitle, type Testimonial } from "@/lib/testimonials";
 
 // On phones the reviews are one row she swipes by hand, a card at a time with the next one peeking in: two rows
 // drifting in opposite directions were unreadable at that width. From tablets up they drift sideways, the top
@@ -77,8 +77,9 @@ export function Reviews({ reviews }: { reviews: readonly Testimonial[] }) {
           </h2>
         </div>
       </div>
-      {/* Phones: one row, swiped by hand. Tablets and up: the drifting rows. CSS shows one and hides the other. */}
-      <div className="reviews-swipe" role="region" aria-label={reviewsTitle} tabIndex={0}>
+      {/* Phones: one row, swiped by hand. Tablets and up: the drifting rows. CSS shows one and hides the other.
+          The swipe row has its own name, so screen readers do not hear two regions called the section title. */}
+      <div className="reviews-swipe" role="region" aria-label={reviewsSwipeLabel} tabIndex={0}>
         <ul>
           {reviews.map((review, i) => (
             <li key={i}>

@@ -24,6 +24,8 @@ export type Testimonial = {
 
 /** The section's title, approved on 2026-10-24. */
 export const reviewsTitle = "In their own words";
+/** Screen reader name for the reviews row on phones, which scrolls sideways. */
+export const reviewsSwipeLabel = "Reviews, scroll sideways for more";
 
 /** Fewer than this and the section stays hidden. */
 export const reviewsMinimum = 3;
