@@ -11,8 +11,13 @@ export const contentType = "image/png";
 const [, , w, h] = WORDMARK_ON_DARK.viewBox.split(" ").map(Number);
 const LOGO_H = 104;
 
-/** The heading serif (app/fonts.ts), only the letters of the ad line, as the TrueType file the image needs. */
+/**
+ * The heading serif (app/fonts.ts), only the letters of the ad line, as the TrueType file the image needs.
+ * Cached, so the image is drawn at build time (and refreshed in the background at most every 15 minutes)
+ * instead of fetching the font again for every link preview.
+ */
 async function headingFont(): Promise<ArrayBuffer | null> {
+  "use cache";
   try {
     const query = `family=Instrument+Serif&text=${encodeURIComponent(offer.adLine)}`;
     const css = await (await fetch(`https://fonts.googleapis.com/css2?${query}`)).text();
