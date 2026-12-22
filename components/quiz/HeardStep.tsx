@@ -19,10 +19,21 @@ type HeardStepProps = {
  * Here's what we heard: her role in one line, the tasks from her job and week, then the extra work she got
  * pulled into (when there is any), each with its hours on a slider (0 to 15, in half hours). Edit lets her
  * rename a task, move it to another pile or remove it. The hours she leaves on the sliders are the ones her
- * result and her plan use, extra work included.
+ * result and her plan use, extra work included. Removing a task puts the keyboard on the task next to it.
  */
 export function HeardStep({ role, tasks, onTasks, editing, onEditing, onConfirm, pending, error, headingRef }: HeardStepProps) {
   const change = (id: string, patch: Partial<WeekTask>) => onTasks(tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)));
+  // Remove takes its own button away, so focus goes to the name of the task next to it (or the title when its
+  // list is gone) instead of falling back to the top of the page.
+  const remove = (id: string, button: HTMLButtonElement) => {
+    const item = button.closest("li");
+    const near = item?.nextElementSibling ?? item?.previousElementSibling;
+    onTasks(tasks.filter((t) => t.id !== id));
+    requestAnimationFrame(() => {
+      const next = near?.isConnected ? near.querySelector("input") : null;
+      (next ?? headingRef.current)?.focus();
+    });
+  };
   const week = tasks.filter((t) => !t.extra);
   const extra = tasks.filter((t) => t.extra);
   const list = (group: WeekTask[], labelledBy: string) => (
@@ -51,7 +62,7 @@ export function HeardStep({ role, tasks, onTasks, editing, onEditing, onConfirm,
                 type="button"
                 className="link-button quiz-task-remove"
                 disabled={tasks.length < 2}
-                onClick={() => onTasks(tasks.filter((t) => t.id !== task.id))}
+                onClick={(e) => remove(task.id, e.currentTarget)}
               >
                 {heardCopy.remove}
                 <span className="sr-only"> {task.name}</span>
