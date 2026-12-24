@@ -156,7 +156,6 @@ export const beginnerParts = {
     },
   ],
 } as const;
-export type BeginnerPartId = (typeof beginnerParts.parts)[number]["id"];
 
 /** The refund answer comes from lib/offer.ts, so it is added where the questions are shown. */
 export const beginnerFaqs = [
