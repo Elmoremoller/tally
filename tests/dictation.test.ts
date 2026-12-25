@@ -1,14 +1,14 @@
-// Run with: node --test lib/dictation.test.mjs
 // Checks the rules for Talk instead of typing: what is kept when the browser stops listening on its own, when
 // to start listening again, and when to give up and say why.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { afterSession, heardText, newTalk, speechLanguage, withSpoken } from "./dictation.ts";
+import { afterSession, heardText, newTalk, problemFor, speechLanguage, withSpoken } from "../lib/dictation";
+import type { SessionEnd } from "../lib/dictation";
 
-const results = (...phrases) => phrases.map((transcript) => ({ isFinal: true, 0: { transcript } }));
+const results = (...phrases: string[]) => phrases.map((transcript) => ({ isFinal: true, 0: { transcript } }));
 /** One listening session ending the way the browser ends it: not stopped by her, no error, after a few seconds. */
-const ended = (over = {}) => ({ heard: "", error: null, ms: 6000, stopped: false, ...over });
+const ended = (over: Partial<SessionEnd> = {}): SessionEnd => ({ heard: "", error: null, ms: 6000, stopped: false, ...over });
 
 test("words from one session are joined in order", () => {
   assert.equal(heardText(results("I run the office", "and do the invoices")), "I run the office and do the invoices");
@@ -16,6 +16,24 @@ test("words from one session are joined in order", () => {
 
 test("what she said goes after what she had typed", () => {
   assert.equal(withSpoken("Office manager.", "I do the invoices", 100), "Office manager. I do the invoices");
+});
+
+test("Android's longer repeat of the same words replaces the shorter one instead of doubling it", () => {
+  assert.equal(heardText(results("I run", "I run the office")), "I run the office");
+  assert.equal(heardText(results("I run", "I running late")), "I run I running late");
+});
+
+test("empty results are skipped", () => {
+  assert.equal(heardText(results("", "  ", "I run the office")), "I run the office");
+});
+
+test("talking into an empty box gives just her words, and saying nothing leaves the box as it was", () => {
+  assert.equal(withSpoken("  ", "I do the invoices", 100), "I do the invoices");
+  assert.equal(withSpoken("Office manager.", "", 100), "Office manager.");
+});
+
+test("what she said is cut at the answer box limit", () => {
+  assert.equal(withSpoken("Office", "manager", 10), "Office man");
 });
 
 test("when the browser stops listening after a pause, listening starts again", () => {
@@ -106,4 +124,14 @@ test("a browser set to another language, or to none, is listened to in US Englis
   assert.equal(speechLanguage("sv-SE"), "en-US");
   assert.equal(speechLanguage("en"), "en-US");
   assert.equal(speechLanguage(undefined), "en-US");
+});
+
+test("each browser error code is told to her in her own terms", () => {
+  assert.equal(problemFor("aborted"), null);
+  assert.equal(problemFor("not-allowed"), "blocked");
+  assert.equal(problemFor("service-not-allowed"), "blocked");
+  assert.equal(problemFor("no-speech"), "silent");
+  assert.equal(problemFor("audio-capture"), "no_mic");
+  assert.equal(problemFor("network"), "failed");
+  assert.equal(problemFor("something-new"), "failed");
 });
