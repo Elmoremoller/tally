@@ -5818,6 +5818,12 @@
 /* One step at a time, like the quiz: a progress line, the step, a big copy button on what Tally wrote, and
    Did it work. Mobile first; Back and Next ride in the quiz's dock on a phone. */
 @layer components {
+  /* Clipped sideways so each step sliding in from the side never makes the page wider than a phone: that
+     would let her plan drag sideways. Clip, unlike hidden, keeps the dock with Back and Next working. The
+     step moves only a short way while it fades in, so once it has settled nothing is cut. */
+  .path-main {
+    overflow-x: clip;
+  }
   .path-flow {
     display: grid;
     gap: 1.5rem;
