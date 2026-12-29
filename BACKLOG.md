@@ -12,6 +12,8 @@ Write each item as one line with one clear purpose. An item can be up to about 2
 
 Ideas the daily run spotted but has not built. Nothing here gets built until you move it up to "To do".
 
+- When she edits her tasks on the quiz, every name box is called just "Name" for screen readers, so a blind visitor cannot tell which task each box belongs to; naming each box after its task would fix it.
+
 ## Needs Karl
 
 Items the daily run found but may not touch: payments, checkout, prices, paywall logic, environment variables, database schema, quiz questions, the plan generator master prompt.
